@@ -1,23 +1,55 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+
+import RegistrationForm from "./components/RegistrationForm";
+import StudentList from "./components/StudentList";
+
+import "./App.css";
 
 function App() {
+
+  const [students, setStudents] = useState([]);
+
+  function addStudent(student) {
+    setStudents([...students, student]);
+  }
+
+  function deleteStudent(id) {
+    setStudents(
+      students.filter((student) => student.id !== id)
+    );
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="container">
+
+      <header className="header">
+
+        <div>
+          <h1>Student Registration</h1>
+          <p>Manage your student registrations easily.</p>
+        </div>
+
+        <div className="header-logo">
+          SR
+        </div>
+
       </header>
+
+      <main className="main-content">
+
+        <RegistrationForm addStudent={addStudent} />
+
+        <StudentList
+          students={students}
+          deleteStudent={deleteStudent}
+        />
+
+      </main>
+
+      <footer>
+        Student Registration System
+      </footer>
+
     </div>
   );
 }
